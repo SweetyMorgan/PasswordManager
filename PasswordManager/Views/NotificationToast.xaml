@@ -1,0 +1,20 @@
+﻿<UserControl x:Class="PasswordManager.Views.NotificationToast"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PasswordManager.Views"
+             Width="Auto" Height="Auto"
+             Opacity="0"
+             RenderTransformOrigin="0.5,0.0">
+
+    <UserControl.RenderTransform>
+        <TranslateTransform x:Name="translateTransform" Y="-20"/>
+    </UserControl.RenderTransform>
+
+    <Border Background="Black" CornerRadius="4" Padding="8" Opacity="0.9"
+            BorderBrush="LightGreen" BorderThickness="1" HorizontalAlignment="Center">
+        <TextBlock Text="{Binding Text}" FontWeight="Bold"
+                   Foreground="{Binding IsError, Converter={StaticResource ErrorToBrushConverter}}" TextWrapping="Wrap"/>
+    </Border>
+</UserControl>

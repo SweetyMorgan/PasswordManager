@@ -1,0 +1,45 @@
+﻿<Window x:Class="PasswordManager.Views.EditAccountView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:behaviors="clr-namespace:PasswordManager.Behaviors"
+        xmlns:local="clr-namespace:PasswordManager.Views"
+        Title="Аккаунт"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="Название:" Margin="0 0 0 5"/>
+        <TextBox Grid.Row="0" Margin="90 0 0 5" Width="240" Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <TextBlock Grid.Row="1" Text="Логин:" Margin="0 0 0 5"/>
+        <TextBox Grid.Row="1" Margin="90 0 0 5" Width="240" Text="{Binding Login, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <TextBlock Grid.Row="2" Text="Пароль:" Margin="0 0 0 5"/>
+        <PasswordBox Grid.Row="2" Margin="90 0 0 5" Width="240" x:Name="AccountPassword"/>
+
+        <Button Grid.Row="3" Content="Сгенерировать пароль"
+        HorizontalAlignment="Left"
+        Width="240" Margin="90 0 0 10"
+        Command="{Binding GeneratePasswordCommand}" />
+
+        <TextBlock Grid.Row="4" Text="Сайт:" Margin="0 0 0 5"/>
+        <TextBox Grid.Row="4" Margin="90 0 0 5" Width="240" Text="{Binding Url, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <TextBlock Grid.Row="5" Text="Заметка:" Margin="0 0 0 5"/>
+        <TextBox Grid.Row="5" Margin="90 0 0 5" Width="240" Text="{Binding Note, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="OK" Width="70" Margin="3" IsDefault="True" Command="{Binding OkCommand}" CommandParameter="{Binding ElementName=AccountPassword}"/>
+            <Button Content="Отмена" Width="85" Margin="3" IsCancel="True" Command="{Binding CancelCommand}"/>
+        </StackPanel>
+        <local:NotificationHost />
+    </Grid>
+</Window>

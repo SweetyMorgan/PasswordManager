@@ -1,0 +1,103 @@
+﻿<Window x:Class="PasswordManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewmodels="clr-namespace:PasswordManager.ViewModels"
+        xmlns:views="clr-namespace:PasswordManager.Views"
+        xmlns:local="clr-namespace:PasswordManager"
+        xmlns:converters="clr-namespace:PasswordManager.Converters"
+        Title="Я Пас" MinHeight="380" MinWidth="600" Icon="/Images/NotifyIcon.ico"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Deactivated">
+            <i:InvokeCommandAction Command="{Binding AccountsVM.LockSessionCommand}" />
+        </i:EventTrigger>
+        <i:EventTrigger EventName="StateChanged">
+            <i:InvokeCommandAction Command="{Binding AccountsVM.WindowStateChangedCommand}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <Window.Resources>
+
+        <!-- DataTemplate для LoginViewModel -->
+        <DataTemplate DataType="{x:Type viewmodels:ManagerVM}">
+            <views:LoginView />
+        </DataTemplate>
+
+        <!-- DataTemplate для AccountViewModel -->
+        <DataTemplate DataType="{x:Type viewmodels:AccountsVM}">
+            <views:MainView />
+        </DataTemplate>
+    </Window.Resources>
+    <Grid Cursor="">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Background="#444" Height="30" Grid.Row="0" MouseDown="TitleBar_MouseDown">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Я" Foreground="White" Margin="10 0"/>
+                    <Image Source="/Images/NotifyIcon.ico" Width="16" Height="16" Margin="4 0"/>
+                    <TextBlock Text="Пас" Foreground="White" Margin="4 0"/>
+                </StackPanel>
+
+                <Button Grid.Column="1"
+                        Content="Настройки"
+                        Width="120"
+                        Height="24"
+                        Margin="5 0 0 5"
+                        Background="Transparent"
+                        Foreground="White"
+                        BorderBrush="Transparent"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        Cursor=""
+                        Command="{Binding OpenSettingsCommand}"/>
+                <Button Grid.Column="2"
+                        Content="−"
+                        Width="30"
+                        Height="24"
+                        Margin="5"
+                        ToolTip="Свернуть в трей"
+                        Command="{Binding HideToTrayCommand}"
+                        Background="Transparent"
+                        Foreground="White"
+                        BorderBrush="Transparent"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        Cursor="Hand"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <views:LoginView Visibility="{Binding IsLoginVisible, Converter={StaticResource BoolToVisibilityConverter}}"/>
+            <views:MainView DataContext="{Binding AccountsVM}">
+                <views:MainView.Style>
+                    <Style TargetType="views:MainView">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding DataContext.IsAuthenticated, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </views:MainView.Style>
+            </views:MainView>
+        </Grid>
+    </Grid>
+</Window>
