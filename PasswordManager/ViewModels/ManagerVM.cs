@@ -176,8 +176,8 @@ namespace PasswordManager.ViewModels
 
         private async Task SessionClosedAsync(object? sender, EventArgs e)
         {
-            await ShowErrorAsync(@"Сессия завершена.");
             IsAuthenticated = false;
+            await ShowErrorAsync(@"Сессия завершена.");
         }
 
         private void OnAccountsCreated()
