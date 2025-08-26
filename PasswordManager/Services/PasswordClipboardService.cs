@@ -18,7 +18,7 @@ namespace PasswordManager.Services
 
         private CancellationTokenSource? _ctsClear;
         private readonly Dispatcher _dispatcher;
-        private readonly int ttlMs = Properties.Settings.Default.PasswordMemoryHoldSeconds;
+        private readonly int ttlMs = Properties.Settings.Default.PasswordMemoryHoldSeconds * 60;
 
         public PasswordClipboardService()
         {
