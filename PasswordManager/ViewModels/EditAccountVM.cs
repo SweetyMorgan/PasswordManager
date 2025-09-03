@@ -4,6 +4,7 @@ using PasswordManager.Models;
 using PasswordManager.ViewModels.Base;
 using System.Security;
 using System.Windows.Input;
+using System.Dynamic;
 
 namespace PasswordManager.ViewModels
 {
@@ -71,6 +72,12 @@ namespace PasswordManager.ViewModels
             OkCommand = new RelayCommand<object>(async _ => await OnOk());
             CancelCommand = new RelayCommand<object>(_ => OnCancel());
             GeneratePasswordCommand = new RelayCommand<object>(_ => OnGeneratePassword());
+
+            if (account.Title != null)
+            {
+                GetPassword(account);
+            }
+
         }
 
         private void SaveAccount()
@@ -155,6 +162,12 @@ namespace PasswordManager.ViewModels
         {
             Password?.Dispose();
             Password = securePassword.Copy();
+        }
+
+        private async void GetPassword(Account account)
+        {
+            Password = await _appVault.GetPasswordAsync(account);
+            PasswordGenerated?.Invoke(Password);
         }
     }
 }
